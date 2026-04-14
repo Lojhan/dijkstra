@@ -1,0 +1,36 @@
+{
+  "name": "dijkstra",
+  "version": "1.0.0",
+  "description": "Dijkstra's shortest path algorithm",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "poku",
+    "test:watch": "poku --watch"
+  },
+  "keywords": [
+    "dijkstra",
+    "algorithm",
+    "shortest-path",
+    "graph"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/viniciuslojhan/dijkstra.git"
+  },
+  "devDependencies": {
+    "poku": "^4.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0"
+  }
+}
