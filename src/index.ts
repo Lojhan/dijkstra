@@ -86,4 +86,53 @@ export function dijkstra<T>(
   return null;
 }
 
-export default { createGraph, addNode, addEdge, dijkstra };
+export function aStar<T>(
+  graph: Graph<T>,
+  start: T,
+  end: T,
+  heuristic: (node: T) => number
+): PathResult<T> | null {
+  if (!graph.has(start) || !graph.has(end)) {
+    return null;
+  }
+
+  const gScore = new Map<T, number>();
+  const fScore = new Map<T, number>();
+  const previous = new Map<T, T | null>();
+  const openSet: Array<{ value: T; priority: number }> = [];
+
+  gScore.set(start, 0);
+  fScore.set(start, heuristic(start));
+  openSet.push({ value: start, priority: heuristic(start) });
+
+  while (openSet.length > 0) {
+    openSet.sort((a, b) => a.priority - b.priority);
+    const { value: current } = openSet.shift()!;
+
+    if (current === end) {
+      const path: T[] = [];
+      let node: T | null = end;
+      while (node !== null) {
+        path.unshift(node);
+        node = previous.get(node) ?? null;
+      }
+      return { path, distance: gScore.get(end)! };
+    }
+
+    const node = graph.get(current)!;
+    for (const edge of node.edges) {
+      const tentativeG = gScore.get(current)! + edge.weight;
+      if (!gScore.has(edge.to) || tentativeG < gScore.get(edge.to)!) {
+        previous.set(edge.to, current);
+        gScore.set(edge.to, tentativeG);
+        const f = tentativeG + heuristic(edge.to);
+        fScore.set(edge.to, f);
+        if (!openSet.some((n) => n.value === edge.to)) {
+          openSet.push({ value: edge.to, priority: f });
+        }
+      }
+    }
+  }
+
+  return null;
+}
